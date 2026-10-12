@@ -35,8 +35,11 @@ gem "cssbundling-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 
-# Use Redis adapter to run Action Cable in production
-gem "redis", "~> 5.4.0"
+# Postgres-backed Active Job, cache and Action Cable (no Redis)
+gem "solid_queue"
+gem "solid_cache"
+gem "solid_cable"
+gem "mission_control-jobs"
 
 # Use Kredis to get higher-level data types in Redis [https://github.com/rails/kredis]
 # gem "kredis"
@@ -151,8 +154,6 @@ gem "rqrcode"
 # Admin panel
 gem "avo", ">= 3.1.7"
 
-# Background processing
-gem "sidekiq"
 
 # Protect the API routes via CORS
 gem "rack-cors"
@@ -222,7 +223,6 @@ group :production do
   # Another exception tracking service.
   # gem "sentry-ruby"
   # gem "sentry-rails"
-  # gem "sentry-sidekiq"
 
   # Use S3 for Active Storage by default.
   # gem "aws-sdk-s3", require: false

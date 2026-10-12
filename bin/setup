@@ -29,7 +29,6 @@ FileUtils.chdir APP_ROOT do
 
   # Now we check that you have base-level system dependencies installed.
   require "#{__dir__}/setup-scripts/check_postgres"
-  require "#{__dir__}/setup-scripts/check_redis"
   require "#{__dir__}/setup-scripts/check_image_dependencies"
 
   # NOTE: The starter repo itself doesn't require icu4c anymore, but the BulletTrain Conversations
