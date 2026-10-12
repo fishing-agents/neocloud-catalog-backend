@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 
-# Build an image named untitled_application_dev
+# Build an image named neocloud_catalog_backend_dev
 # Based on dev.Dockerfile
 # Using the top level app directory as context
 docker build \
-  -t untitled_application_dev \
+  -t neocloud_catalog_backend_dev \
   -f dev.Dockerfile \
   --build-arg BULLET_TRAIN_VERSION=$(grep -m 1 BULLET_TRAIN_VERSION Gemfile | cut -d '"' -f 2) \
   .
