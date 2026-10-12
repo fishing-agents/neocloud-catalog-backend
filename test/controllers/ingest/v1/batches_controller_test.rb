@@ -103,13 +103,25 @@ class Ingest::V1::BatchesControllerTest < ActionDispatch::IntegrationTest
     assert_response :content_too_large
   end
 
-  test "ingest is throttled per token" do
+  test "ingest is throttled per token on every path spelling" do
     previous = Rack::Attack.cache.store
     Rack::Attack.cache.store = ActiveSupport::Cache::MemoryStore.new
-    61.times { post_batch([], token: "ncb_flood") }
+    60.times { post_batch([], token: "ncb_flood") }
+    post "/ingest/v1/batches/", params: "{}", headers: {"Authorization" => "Bearer ncb_flood", "Content-Type" => "application/json"}
     assert_response :too_many_requests
     assert response.headers["Retry-After"].present?
   ensure
     Rack::Attack.cache.store = previous
+  end
+
+  test "an oversized Content-Length is refused before authentication" do
+    post ingest_v1_batches_path, params: " " * (IngestBodyGuard::MAX_BYTES + 1), headers: {"Content-Type" => "application/json"}
+    assert_response :content_too_large
+  end
+
+  test "the batch body is never parsed into params" do
+    post_batch([run_record(@reporter)])
+    assert_response :accepted
+    refute_includes controller.request.request_parameters.to_s, @reporter
   end
 end

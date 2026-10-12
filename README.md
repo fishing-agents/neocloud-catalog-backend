@@ -11,8 +11,8 @@ Design: `docs/specs/2026-10-12-neocloud-catalog-backend.md` in the neocloud work
 1. **Install.** A contributor signs up, confirms their email, and registers an install under their team. The install's ingest token is shown once and stored only as a SHA-256 digest.
 2. **Ingest.** The reporter posts batches to `POST /ingest/v1/batches`. A batch is validated against `config/schemas/run-record.v1.json` (vendored from `neocloud-catalog/runrecord`) and stored atomically; a resent `record_id` is a duplicate, not a new record. Batches may stop arriving at any time; nothing tracks or alerts on absence.
 3. **Review.** A new install is approved by a moderator. Its batches wait for review until it has 3 approved batches (and none rejected); after that they are approved automatically unless a check flags them (a value 3x away from the published median, or a failure share above 50 %).
-4. **Publish.** Daily, approved records of approved installs from the last 90 days are aggregated per configuration. A configuration is published only with at least 5 installs, each reduced to its own median first, so one install can neither be identified nor move a value by sending more.
-5. **Retention.** Raw records and batches are deleted after 90 days; datasets are kept.
+4. **Publish.** Daily, approved records of approved installs from the last 90 days are aggregated per configuration. A configuration is published only with at least 5 approved installs, each reduced to its own median first, so one install can neither be identified nor move a value by sending more. The threshold counts installs, not operators: moderator approval of each install is the only guard against one operator registering several, so moderators should approve installs, not just accounts.
+5. **Retention.** Raw records and batches are deleted after 90 days (records observed earlier are refused); rejected batches are kept so they keep withholding trust; datasets are kept.
 
 ## Ingest API
 
@@ -39,7 +39,7 @@ At most 1000 records per batch. `next_report_after` and `sample_rate` let the se
 
 ## Dataset
 
-- `GET /datasets/latest.json`: the current dataset (`observed-performance/v1`), cacheable with an ETag.
+- `GET /datasets/latest.json`: the current dataset (`observed-performance/v1`), cacheable with an ETag. Its `sha256` identifies the content (computed over the canonical body without `version` and `sha256`); it is not a checksum of the served bytes.
 - `GET /datasets/<version>.json`: an immutable earlier version.
 - `GET /datasets.json`: the version index.
 

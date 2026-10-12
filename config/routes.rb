@@ -25,7 +25,7 @@ Rails.application.routes.draw do
   # Reporter ingest: run-record batches authenticated by a per-install token.
   namespace :ingest do
     namespace :v1 do
-      resources :batches, only: :create
+      resources :batches, only: :create, format: false
     end
   end
 

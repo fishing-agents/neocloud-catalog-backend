@@ -1,7 +1,7 @@
 module Ingest
   module V1
     class BatchesController < ActionController::API
-      MAX_BYTES = 2.megabytes
+      MAX_BYTES = IngestBodyGuard::MAX_BYTES
 
       before_action :refuse_when_paused
       before_action :authenticate_install

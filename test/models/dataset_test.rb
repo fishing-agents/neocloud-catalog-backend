@@ -59,12 +59,39 @@ class DatasetTest < ActiveSupport::TestCase
     assert_equal 1, Dataset.count
   end
 
+  test "content returning to an earlier version is published as a new version" do
+    installs = Array.new(Dataset::K) { contribute(1).first }
+    first = Dataset.publish!
+    installs.first.suspend!
+    assert_empty Dataset.publish!.payload["buckets"]
+
+    installs.first.approve!
+    again = Dataset.publish!
+
+    assert_equal first.sha256, again.sha256
+    refute_equal first.version, again.version
+    assert_equal again, Dataset.latest
+  end
+
+  test "rejected batches survive the purge" do
+    install = make_install
+    submission = Ingest::Batch.new(install, [run_record(SecureRandom.uuid)]).call.submission
+    submission.reject!(create(:onboarded_user), note: "poisoned")
+    RunRecord.delete_all
+    submission.update_columns(created_at: 100.days.ago)
+
+    PurgeExpiredRecordsJob.perform_now
+
+    assert Submission.exists?(submission.id)
+  end
+
   test "records older than the window are purged" do
     install = make_install
     reporter = SecureRandom.uuid
-    old = run_record(reporter, "observed_from" => 100.days.ago.utc.iso8601, "observed_to" => (100.days.ago + 1.hour).utc.iso8601)
+    old = run_record(reporter)
     approved_batch(install, [old])
     approved_batch(install, [run_record(reporter)])
+    RunRecord.where(record_id: old["record_id"]).update_all(observed_to: 100.days.ago)
     Submission.where(id: RunRecord.find_by(record_id: old["record_id"]).submission_id).update_all(created_at: 100.days.ago)
 
     PurgeExpiredRecordsJob.perform_now

@@ -66,6 +66,7 @@ module Ingest
       problems << "observed_from must be before observed_to" unless from < to
       problems << "observed_to is in the future" if to > @now + CLOCK_SKEW
       problems << "observation window longer than 48 hours" if to - from > MAX_WINDOW
+      problems << "observed_to older than the #{Dataset::WINDOW.in_days.to_i}-day window" if to < @now - Dataset::WINDOW
       outcome = record["outcome"]
       %w[ttft itl].each do |m|
         p50, p95 = outcome["#{m}_p50_ms"], outcome["#{m}_p95_ms"]

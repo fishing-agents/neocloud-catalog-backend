@@ -33,8 +33,10 @@
   <p>
     Once a day, approved data from the last <%= Dataset::WINDOW.in_days.to_i %> days is
     aggregated per configuration. A configuration is published only when at least
-    <%= Dataset::K %> independent installs contributed, and each install counts once, so no
-    single install can be identified or move a value by sending more. The dataset is
+    <%= Dataset::K %> installs contributed, each approved by a moderator, and each install
+    counts once, so no single install can be identified or move a value by sending more.
+    Moderators approve every install; that review is what keeps one operator from
+    posing as several. The dataset is
     published at <a class="underline" href="<%= latest_dataset_path %>"><%= latest_dataset_path %></a>
     under <strong><%= Dataset::LICENCE %></strong>: anyone may use it, including
     commercial products such as neocloud-api, with attribution to the neocloud-catalog

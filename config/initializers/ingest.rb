@@ -6,3 +6,25 @@ Rails.application.config.x.ingest = ActiveSupport::OrderedOptions.new.merge!(
   report_interval: Integer(ENV.fetch("INGEST_REPORT_INTERVAL_SECONDS", 24.hours.to_i)).seconds,
   retry_after: Integer(ENV.fetch("INGEST_RETRY_AFTER_SECONDS", 1.hour.to_i))
 )
+
+# Batches are read by the controller under a size cap. Rails must not parse them into
+# params first: that would bypass the cap and log every record at info level.
+class IngestBodyGuard
+  PATH = "/ingest/"
+  MAX_BYTES = 2.megabytes
+
+  def initialize(app)
+    @app = app
+  end
+
+  def call(env)
+    return @app.call(env) unless env["PATH_INFO"].start_with?(PATH)
+    if env["CONTENT_LENGTH"].to_i > MAX_BYTES
+      return [413, {"content-type" => "application/json"}, [{error: "body larger than #{MAX_BYTES} bytes"}.to_json]]
+    end
+    env["action_dispatch.request.request_parameters"] = {}
+    @app.call(env)
+  end
+end
+
+Rails.application.config.middleware.use IngestBodyGuard

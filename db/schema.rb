@@ -92,7 +92,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_12_174600) do
     t.jsonb "payload", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["sha256"], name: "index_datasets_on_sha256", unique: true
+    t.index ["sha256"], name: "index_datasets_on_sha256"
     t.index ["version"], name: "index_datasets_on_version", unique: true
   end
 

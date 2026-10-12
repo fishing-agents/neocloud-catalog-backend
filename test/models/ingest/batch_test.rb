@@ -61,5 +61,9 @@ class Ingest::BatchTest < ActiveSupport::TestCase
     future = run_record(SecureRandom.uuid, "observed_from" => 1.hour.from_now.iso8601, "observed_to" => 2.hours.from_now.iso8601)
     error = assert_raises(Ingest::Batch::Invalid) { Ingest::Batch.new(install, [future]).call }
     assert_match "future", error.errors.first[:errors].join
+
+    stale = run_record(SecureRandom.uuid, "observed_from" => 100.days.ago.iso8601, "observed_to" => (100.days.ago + 1.hour).iso8601)
+    error = assert_raises(Ingest::Batch::Invalid) { Ingest::Batch.new(install, [stale]).call }
+    assert_match "window", error.errors.first[:errors].join
   end
 end
