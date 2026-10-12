@@ -1,0 +1,51 @@
+# Build and push the image from the repository's Dockerfile:
+#   docker build --build-arg BULLET_TRAIN_VERSION=1.45.1 -t <repo>:<tag> .
+image:
+  repository: ghcr.io/fishing-agents/neocloud-catalog-backend
+  # Defaults to the chart appVersion.
+  tag: ""
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+# Existing Secret (never created by this chart); every key becomes an env var:
+# DATABASE_URL, SECRET_KEY_BASE and the mail settings (POSTMARK_API_TOKEN or the
+# MAILGUN_SMTP_* keys) that deliver confirmation emails.
+existingSecret: neocloud-catalog-backend
+
+# Required: public URL of the service (BASE_URL), e.g. https://runs.example.org.
+baseURL: ""
+# Moderators: confirmed accounts with these emails reach the admin (DEVELOPER_EMAILS).
+moderators: []
+
+ingest:
+  # Pause the whole fleet: reporters get 429 with Retry-After.
+  paused: false
+  # Fraction of periods reporters should send (returned as sample_rate).
+  sampleRate: "1.0"
+  reportIntervalSeconds: 86400
+  retryAfterSeconds: 3600
+
+extraEnv: []
+
+web:
+  replicas: 1
+  port: 3000
+  # Puma worker processes (WEB_CONCURRENCY); Solid Queue runs inside Puma.
+  concurrency: 1
+  resources:
+    requests:
+      cpu: 100m
+      memory: 384Mi
+    limits:
+      memory: 768Mi
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  host: ""
+  tlsSecretName: ""

@@ -1,6 +1,7 @@
 class User < ApplicationRecord
   include Users::Base
   include Roles::User
+
   # 🚅 add concerns above.
 
   devise :confirmable

@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "ncb.fullname" . }}
+  labels:
+    {{- include "ncb.labels" . | nindent 4 }}
+    app.kubernetes.io/component: web
+spec:
+  replicas: {{ .Values.web.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: web
+  template:
+    metadata:
+      labels:
+        {{- include "ncb.labels" . | nindent 8 }}
+        app.kubernetes.io/component: web
+    spec:
+      {{- include "ncb.pod" . | nindent 6 }}
+      containers:
+        - name: web
+          {{- include "ncb.container" . | nindent 10 }}
+            - name: PORT
+              value: {{ .Values.web.port | quote }}
+            - name: WEB_CONCURRENCY
+              value: {{ .Values.web.concurrency | quote }}
+            # Background jobs (daily publish and purge) run inside Puma: no worker Deployment.
+            - name: SOLID_QUEUE_IN_PUMA
+              value: "true"
+          args: ["bundle", "exec", "puma", "-C", "config/puma.rb"]
+          ports:
+            - name: http
+              containerPort: {{ .Values.web.port }}
+          readinessProbe:
+            httpGet:
+              path: /up
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /up
+              port: http
+            initialDelaySeconds: 30
+          resources:
+            {{- toYaml .Values.web.resources | nindent 12 }}

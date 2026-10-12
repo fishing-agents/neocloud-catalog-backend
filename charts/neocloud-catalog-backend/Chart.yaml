@@ -1,0 +1,7 @@
+apiVersion: v2
+name: neocloud-catalog-backend
+description: Opt-in run-record collection, moderation and the published observed-performance dataset for neocloud-catalog
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+kubeVersion: ">= 1.36.0-0"

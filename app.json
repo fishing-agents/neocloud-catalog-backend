@@ -3,26 +3,30 @@
   "description": "The Ruby on Rails SaaS-in-a-Box",
   "repository": "https://github.com/bullet-train-co/bullet_train",
   "logo": "https://bullettrain.co/heroku-logo.png",
-  "keywords": ["ruby", "rails"],
+  "keywords": [
+    "ruby",
+    "rails"
+  ],
   "stack": "heroku-24",
   "buildpacks": [
-    { "url": "heroku/nodejs" },
-    { "url": "https://github.com/gaffneyc/heroku-buildpack-jemalloc.git" },
-    { "url": "heroku/ruby" }
+    {
+      "url": "heroku/nodejs"
+    },
+    {
+      "url": "https://github.com/gaffneyc/heroku-buildpack-jemalloc.git"
+    },
+    {
+      "url": "heroku/ruby"
+    }
   ],
   "formation": {
     "web": {
-      "quantity": 1,
-      "size": "basic"
-    },
-    "worker": {
       "quantity": 1,
       "size": "basic"
     }
   },
   "addons": [
     "heroku-postgresql:essential-0",
-    "heroku-redis:mini",
     "memcachier:dev",
     "cloudinary:starter",
     "scheduler:standard",
@@ -46,10 +50,6 @@
       "description": "We recommend using Postmark for email delivery. To use it, add and configure a new server at `https://account.postmarkapp.com/servers`, fetch the API token from the \"API Tokens\" tab, and enter it here.",
       "required": false
     },
-    "HIDE_THINGS": {
-      "description": "This ensures the Super Scaffolding templates don't show up in production.",
-      "value": "true"
-    },
     "RAILS_MAX_THREADS": {
       "description": "The maximum number of threads that puma will fork. https://devcenter.heroku.com/articles/deploying-rails-applications-with-the-puma-web-server#recommended-default-puma-process-and-thread-configuration",
       "value": "5"
@@ -60,6 +60,14 @@
     },
     "JEMALLOC_ENABLED": {
       "description": "Activate the jemalloc buildpack. https://elements.heroku.com/buildpacks/gaffneyc/heroku-buildpack-jemalloc",
+      "value": "true"
+    },
+    "SOLID_QUEUE_IN_PUMA": {
+      "description": "Run Solid Queue (background jobs) inside Puma.",
+      "value": "true"
+    },
+    "HIDE_EXAMPLES": {
+      "description": "Hide Bullet Train's example resources.",
       "value": "true"
     }
   }

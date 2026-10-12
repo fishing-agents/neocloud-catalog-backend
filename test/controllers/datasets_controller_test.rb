@@ -24,4 +24,9 @@ class DatasetsControllerTest < ActionDispatch::IntegrationTest
     get datasets_url
     assert_equal [dataset.version], response.parsed_body["datasets"].map { |d| d["version"] }
   end
+
+  test "the probe path answers" do
+    get rails_health_check_url
+    assert_response :success
+  end
 end

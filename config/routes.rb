@@ -35,6 +35,9 @@ Rails.application.routes.draw do
 
   get "data-use", to: "public/data_use#show", as: :data_use
 
+  # Liveness and readiness probes (Helm chart).
+  get "up", to: "rails/health#show", as: :rails_health_check
+
   namespace :webhooks do
     namespace :incoming do
       namespace :oauth do
