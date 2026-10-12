@@ -41,6 +41,10 @@ gem "solid_cache"
 gem "solid_cable"
 gem "mission_control-jobs"
 
+# run-record/v1 validation and ingest throttling
+gem "json_schemer"
+gem "rack-attack"
+
 # Use Kredis to get higher-level data types in Redis [https://github.com/rails/kredis]
 # gem "kredis"
 

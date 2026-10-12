@@ -3,6 +3,8 @@ class User < ApplicationRecord
   include Roles::User
   # 🚅 add concerns above.
 
+  devise :confirmable
+
   # 🚅 add belongs_to associations above.
 
   # 🚅 add has_many associations above.

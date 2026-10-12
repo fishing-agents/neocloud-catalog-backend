@@ -1,0 +1,135 @@
+en:
+  installs: &installs
+    label: &label Installs
+    breadcrumbs:
+      label: *label
+    navigation:
+      label: *label
+      icon: ti ti-plug
+    buttons: &buttons
+      new: Add New Install
+      create: Create Install
+      edit: Edit Install
+      update: Update Install
+      destroy: Remove Install
+      reset_token: Reset Token
+      shorthand:
+        edit: Edit
+        destroy: Delete
+      confirmations:
+        # TODO customize for your use-case.
+        destroy: Are you sure you want to remove %{install_name}? Its submissions and records are deleted and can't be restored.
+        reset_token: The current token stops working immediately. Continue?
+    install:
+      buttons: *buttons
+    fields: &fields
+      id:
+        heading: Install ID
+      team_id:
+        heading: Team ID
+      name:
+        _: &name Name
+        label: *name
+        heading: *name
+        api_title: *name
+        api_description: *name
+      status:
+        _: &status Status
+        label: *status
+        heading: *status
+        api_title: *status
+        api_description: "Review state set by moderators: pending, approved or suspended. Read-only."
+      trusted:
+        _: &trusted Trusted
+        label: *trusted
+        heading: *trusted
+        api_title: *trusted
+        api_description: "Batches skip manual review once the install has enough approved batches. Read-only."
+        options:
+          true: "Yes"
+          false: "No"
+      last_submission_at:
+        _: &last_submission_at Last Batch
+        label: *last_submission_at
+        heading: *last_submission_at
+        api_title: *last_submission_at
+        api_description: *last_submission_at
+      token:
+        api_title: Token
+        api_description: "Ingest token for the reporter; returned only when the install is created."
+      # 🚅 super scaffolding will insert new fields above this line.
+      created_at:
+        _: &created_at Added
+        label: *created_at
+        heading: *created_at
+      updated_at:
+        _: &updated_at Updated
+        label: *updated_at
+        heading: *updated_at
+    api:
+      collection_actions: "Collection Actions for Installs"
+      index: "List Installs"
+      create: "Add a New Install"
+      member_actions: "Actions for an Individual Install"
+      show: "Retrieve a Install"
+      update: "Update a Install"
+      destroy: "Delete a Install"
+      fields: *fields
+    index:
+      section: "%{teams_possessive} Installs"
+      contexts:
+        team:
+          header: Installs
+          description: Below is a list of Installs that have been added for %{team_name}.
+          description_empty: No Installs have been added for %{team_name}.
+      fields: *fields
+      buttons: *buttons
+    show:
+      section: "%{install_name}"
+      token:
+        header: Reporter Configuration
+        description: Put these in the reporter's configuration. The token is shown only now; reset it if it is lost.
+      header: Install Details
+      description: Below are the details we have for %{install_name}.
+      manage_description: You'll also find options for updating these details or removing %{install_name} from %{team_name} entirely.
+      fields: *fields
+      buttons: *buttons
+    form: &form
+      buttons: *buttons
+      fields: *fields
+    new:
+      section: "New Install for %{team_name}"
+      header: New Install Details
+      description: Please provide the details of the new Install you'd like to add to %{team_name}.
+      form: *form
+    edit:
+      section: "%{install_name}"
+      header: Edit Install Details
+      description: You can update the details or settings for %{install_name} below.
+      form: *form
+    submissions:
+      header: Batches
+      description: Batches this install sent in the last 90 days and their review state. See <a class="underline" href="%{data_use}">how shared data is used</a>.
+      description_empty: This install has not sent a batch yet. See <a class="underline" href="%{data_use}">how shared data is used</a>.
+      fields:
+        received: Received
+        status: Status
+        records: Records
+        duplicates: Duplicates
+        flags: Flags
+    notifications:
+      created: Install was successfully created.
+      updated: Install was successfully updated.
+      destroyed: Install was successfully destroyed.
+  account:
+    installs: *installs
+  activerecord:
+    attributes:
+      install:
+        name: *name
+        status: *status
+        trusted: *trusted
+        last_submission_at: *last_submission_at
+        # 🚅 super scaffolding will insert new activerecord attributes above this line.
+        created_at: *created_at
+        updated_at: *updated_at

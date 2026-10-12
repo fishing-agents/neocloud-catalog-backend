@@ -22,6 +22,19 @@ Rails.application.routes.draw do
     # root to: "my_new_root_controller#index"
   end
 
+  # Reporter ingest: run-record batches authenticated by a per-install token.
+  namespace :ingest do
+    namespace :v1 do
+      resources :batches, only: :create
+    end
+  end
+
+  # The published, approved, k-anonymous dataset; public and cacheable.
+  get "datasets/latest", to: "datasets#latest", as: :latest_dataset, defaults: {format: :json}
+  resources :datasets, only: [:index, :show], param: :version, defaults: {format: :json}
+
+  get "data-use", to: "public/data_use#show", as: :data_use
+
   namespace :webhooks do
     namespace :incoming do
       namespace :oauth do
@@ -71,6 +84,12 @@ Rails.application.routes.draw do
 
         namespace :integrations do
           # 🚅 super scaffolding will insert new integration installations above this line.
+        end
+
+        resources :installs do
+          member do
+            post :reset_token
+          end
         end
       end
     end

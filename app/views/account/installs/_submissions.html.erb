@@ -1,0 +1,30 @@
+<%= render 'account/shared/box' do |box| %>
+  <% box.title t('installs.submissions.header') %>
+  <% box.description { t("installs.submissions.description#{'_empty' if submissions.empty?}", data_use: data_use_path).html_safe } %>
+  <% box.table do %>
+    <% if submissions.any? %>
+      <table class="table">
+        <thead>
+          <tr>
+            <th><%= t('installs.submissions.fields.received') %></th>
+            <th><%= t('installs.submissions.fields.status') %></th>
+            <th class="text-right"><%= t('installs.submissions.fields.records') %></th>
+            <th class="text-right"><%= t('installs.submissions.fields.duplicates') %></th>
+            <th><%= t('installs.submissions.fields.flags') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% submissions.each do |submission| %>
+            <tr>
+              <td><%= display_date_and_time(submission.created_at) %></td>
+              <td><%= submission.status %></td>
+              <td class="text-right"><%= submission.records_count %></td>
+              <td class="text-right"><%= submission.duplicates_count %></td>
+              <td><%= submission.flags.join(", ") %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% end %>
+  <% end %>
+<% end %>

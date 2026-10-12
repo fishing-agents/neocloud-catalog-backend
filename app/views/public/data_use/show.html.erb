@@ -1,0 +1,50 @@
+<div class="max-w-3xl mx-auto px-6 py-12 space-y-8 text-slate-800 dark:text-slate-200">
+  <h1 class="text-3xl font-semibold">How shared run data is used</h1>
+
+  <p>
+    Sharing is opt-in. Nothing is sent unless an operator enables the neocloud-catalog
+    reporter, registers an install here and gives it the install token. The reporter's
+    <code>--dry-run</code> prints exactly what it would send.
+  </p>
+
+  <h2 class="text-xl font-semibold">What a record contains</h2>
+  <p>
+    One <a class="underline" href="https://github.com/fishing-agents/neocloud-catalog/blob/main/runrecord/schema/run-record.v1.json">run-record/v1</a>
+    per serving configuration and window: the public model (catalog slug or public repository),
+    quantization, engine and version, allowlisted launch flags, GPU model and count, nodes,
+    context, the workload level, and the outcome (status, failure class, throughput and latency
+    percentiles, request counts). Records carry no hostnames, IP addresses, namespaces,
+    deployment, user or tenant names, prompts, outputs, keys or labels; anything outside the
+    schema is refused.
+  </p>
+
+  <h2 class="text-xl font-semibold">How submissions are checked</h2>
+  <ul class="list-disc pl-6 space-y-1">
+    <li>Accounts confirm their email; a team owns its installs.</li>
+    <li>A new install is reviewed by a moderator before its data can be used.</li>
+    <li>Batches are validated against the schema and checked for impossible values.</li>
+    <li>Batches from an install are reviewed by a moderator until the install has
+      <%= Install::TRUST_AFTER %> approved batches; outliers and unusual failure rates
+      are always reviewed.</li>
+    <li>A suspended install's data is removed from the next published dataset.</li>
+  </ul>
+
+  <h2 class="text-xl font-semibold">What is published</h2>
+  <p>
+    Once a day, approved data from the last <%= Dataset::WINDOW.in_days.to_i %> days is
+    aggregated per configuration. A configuration is published only when at least
+    <%= Dataset::K %> independent installs contributed, and each install counts once, so no
+    single install can be identified or move a value by sending more. The dataset is
+    published at <a class="underline" href="<%= latest_dataset_path %>"><%= latest_dataset_path %></a>
+    under <strong><%= Dataset::LICENCE %></strong>: anyone may use it, including
+    commercial products such as neocloud-api, with attribution to the neocloud-catalog
+    contributors.
+  </p>
+
+  <h2 class="text-xl font-semibold">What is kept</h2>
+  <p>
+    Raw records and batches are deleted after <%= Dataset::WINDOW.in_days.to_i %> days.
+    Published datasets are kept. Deleting an install deletes its records; you can stop
+    sharing at any time by disabling the reporter.
+  </p>
+</div>

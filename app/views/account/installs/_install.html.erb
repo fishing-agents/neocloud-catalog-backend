@@ -1,0 +1,25 @@
+<% team = @team || @team %>
+<% context ||= team %>
+<% collection ||= :installs %>
+<% hide_actions ||= false %>
+<% hide_back ||= false %>
+
+<% with_attribute_settings object: install do %>
+  <tr data-id="<%= install.id %>" class="group">
+    <%= render "shared/tables/checkbox", object: install %>
+    <td><%= render 'shared/attributes/text', attribute: :name, url: [:account, install] %></td>
+    <%# 🚅 super scaffolding will insert new fields above this line. %>
+    <td><%= render 'shared/attributes/date_and_time', attribute: :created_at %></td>
+    <td class="buttons">
+      <% unless hide_actions %>
+        <% if can? :edit, install %>
+          <%= link_to t('.buttons.shorthand.edit'), [:edit, :account, install], class: 'button-secondary button-smaller' %>
+        <% end %>
+        <% if can? :destroy, install %>
+          <%= button_to t('.buttons.shorthand.destroy'), [:account, install], method: :delete, data: { turbo_confirm: t('.buttons.confirmations.destroy', model_locales(install)) }, class: 'button-secondary button-smaller' %>
+        <% end %>
+        <%# 🚅 super scaffolding will insert new action model buttons above this line. %>
+      <% end %>
+    </td>
+  </tr>
+<% end %>

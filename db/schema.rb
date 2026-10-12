@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_12_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_12_174600) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -82,6 +82,34 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_12_000000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["addressable_type", "addressable_id"], name: "index_addresses_on_addressable"
+  end
+
+  create_table "datasets", force: :cascade do |t|
+    t.string "version", null: false
+    t.string "sha256", null: false
+    t.integer "buckets_count", null: false
+    t.integer "installs_count", null: false
+    t.jsonb "payload", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["sha256"], name: "index_datasets_on_sha256", unique: true
+    t.index ["version"], name: "index_datasets_on_version", unique: true
+  end
+
+  create_table "installs", force: :cascade do |t|
+    t.bigint "team_id", null: false
+    t.string "name", null: false
+    t.string "status", default: "pending", null: false
+    t.boolean "trusted", default: false, null: false
+    t.uuid "reporter_uuid"
+    t.string "token_digest", null: false
+    t.datetime "last_submission_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["reporter_uuid"], name: "index_installs_on_reporter_uuid", unique: true
+    t.index ["team_id"], name: "index_installs_on_team_id"
+    t.index ["token_digest"], name: "index_installs_on_token_digest", unique: true
+    t.check_constraint "status::text = ANY (ARRAY['pending'::character varying, 'approved'::character varying, 'suspended'::character varying]::text[])", name: "installs_status"
   end
 
   create_table "integrations_stripe_installations", force: :cascade do |t|
@@ -182,6 +210,30 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_12_000000) do
     t.datetime "updated_at", precision: nil, null: false
     t.index ["uid"], name: "index_oauth_stripe_accounts_on_uid", unique: true
     t.index ["user_id"], name: "index_oauth_stripe_accounts_on_user_id"
+  end
+
+  create_table "run_records", force: :cascade do |t|
+    t.bigint "submission_id", null: false
+    t.bigint "install_id", null: false
+    t.uuid "record_id", null: false
+    t.datetime "observed_from", null: false
+    t.datetime "observed_to", null: false
+    t.string "bucket_key", null: false
+    t.jsonb "bucket", null: false
+    t.string "status", null: false
+    t.string "failure"
+    t.float "output_tokens_per_sec"
+    t.float "total_tokens_per_sec"
+    t.float "ttft_p50_ms"
+    t.float "itl_p50_ms"
+    t.jsonb "payload", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["bucket_key", "observed_to"], name: "index_run_records_on_bucket_key_and_observed_to"
+    t.index ["install_id"], name: "index_run_records_on_install_id"
+    t.index ["observed_to"], name: "index_run_records_on_observed_to"
+    t.index ["record_id"], name: "index_run_records_on_record_id", unique: true
+    t.index ["submission_id"], name: "index_run_records_on_submission_id"
   end
 
   create_table "scaffolding_absolutely_abstract_creative_concepts", force: :cascade do |t|
@@ -397,6 +449,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_12_000000) do
     t.index ["key"], name: "index_solid_queue_semaphores_on_key", unique: true
   end
 
+  create_table "submissions", force: :cascade do |t|
+    t.bigint "team_id", null: false
+    t.bigint "install_id", null: false
+    t.string "status", default: "pending", null: false
+    t.jsonb "flags", default: [], null: false
+    t.integer "records_count", default: 0, null: false
+    t.integer "duplicates_count", default: 0, null: false
+    t.bigint "reviewed_by_id"
+    t.datetime "reviewed_at"
+    t.text "review_note"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["install_id"], name: "index_submissions_on_install_id"
+    t.index ["reviewed_by_id"], name: "index_submissions_on_reviewed_by_id"
+    t.index ["status", "created_at"], name: "index_submissions_on_status_and_created_at"
+    t.index ["team_id"], name: "index_submissions_on_team_id"
+    t.check_constraint "status::text = ANY (ARRAY['pending'::character varying, 'approved'::character varying, 'rejected'::character varying]::text[])", name: "submissions_status"
+  end
+
   create_table "teams", id: :serial, force: :cascade do |t|
     t.string "name"
     t.string "slug"
@@ -441,6 +512,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_12_000000) do
     t.integer "failed_attempts", default: 0, null: false
     t.string "unlock_token"
     t.datetime "locked_at"
+    t.string "confirmation_token"
+    t.datetime "confirmed_at"
+    t.datetime "confirmation_sent_at"
+    t.string "unconfirmed_email"
+    t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["platform_agent_of_id"], name: "index_users_on_platform_agent_of_id"
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
@@ -522,6 +598,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_12_000000) do
   add_foreign_key "account_onboarding_invitation_lists", "teams"
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "installs", "teams"
   add_foreign_key "integrations_stripe_installations", "oauth_stripe_accounts"
   add_foreign_key "integrations_stripe_installations", "teams"
   add_foreign_key "invitations", "account_onboarding_invitation_lists", column: "invitation_list_id"
@@ -535,6 +612,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_12_000000) do
   add_foreign_key "oauth_access_tokens", "oauth_applications", column: "application_id"
   add_foreign_key "oauth_applications", "teams"
   add_foreign_key "oauth_stripe_accounts", "users"
+  add_foreign_key "run_records", "installs"
+  add_foreign_key "run_records", "submissions"
   add_foreign_key "scaffolding_absolutely_abstract_creative_concepts", "teams"
   add_foreign_key "scaffolding_completely_concrete_tangible_things", "scaffolding_absolutely_abstract_creative_concepts", column: "absolutely_abstract_creative_concept_id"
   add_foreign_key "scaffolding_completely_concrete_tangible_things_assignments", "memberships"
@@ -547,6 +626,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_12_000000) do
   add_foreign_key "solid_queue_ready_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_recurring_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_scheduled_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
+  add_foreign_key "submissions", "installs"
+  add_foreign_key "submissions", "teams"
+  add_foreign_key "submissions", "users", column: "reviewed_by_id"
   add_foreign_key "users", "oauth_applications", column: "platform_agent_of_id"
   add_foreign_key "webhooks_outgoing_endpoints", "scaffolding_absolutely_abstract_creative_concepts"
   add_foreign_key "webhooks_outgoing_endpoints", "teams"
