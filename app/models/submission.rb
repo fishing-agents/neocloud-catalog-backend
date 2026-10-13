@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 class Submission < ApplicationRecord
   STATUSES = %w[pending approved rejected].freeze
 

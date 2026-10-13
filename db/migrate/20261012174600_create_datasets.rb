@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 class CreateDatasets < ActiveRecord::Migration[8.1]
   def change
     create_table :datasets do |t|

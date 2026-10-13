@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 class RunRecord < ApplicationRecord
   METRICS = %w[output_tokens_per_sec total_tokens_per_sec ttft_p50_ms itl_p50_ms].freeze
 

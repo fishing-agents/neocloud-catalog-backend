@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 class Avo::Actions::SuspendInstall < Avo::BaseAction
   self.name = "Suspend install"
   self.message = "Its records leave the next published dataset. Continue?"

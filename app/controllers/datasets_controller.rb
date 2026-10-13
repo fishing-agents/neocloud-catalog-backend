@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 class DatasetsController < ActionController::API
   include ActionController::ConditionalGet
 

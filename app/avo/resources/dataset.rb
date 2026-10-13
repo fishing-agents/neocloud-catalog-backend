@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 class Avo::Resources::Dataset < Avo::BaseResource
   self.default_sort_column = :version
   self.default_sort_direction = :desc

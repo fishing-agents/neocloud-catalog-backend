@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Api::V1::ApplicationController is in the starter repository and isn't
 # needed for this package's unit tests, but our CI tests will try to load this
 # class because eager loading is set to `true` when CI=true.

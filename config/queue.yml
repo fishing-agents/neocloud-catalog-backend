@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 default: &default
   dispatchers:
     - polling_interval: 1

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 class Avo::Resources::Submission < Avo::BaseResource
   self.includes = [:install, :reviewed_by]
   self.default_sort_column = :created_at

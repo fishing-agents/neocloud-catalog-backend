@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 class Avo::Resources::RunRecord < Avo::BaseResource
   def fields
     field :id, as: :id

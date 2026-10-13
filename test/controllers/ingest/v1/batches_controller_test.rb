@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 require "test_helper"
 
 class Ingest::V1::BatchesControllerTest < ActionDispatch::IntegrationTest

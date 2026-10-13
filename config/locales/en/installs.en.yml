@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 en:
   installs: &installs
     label: &label Installs

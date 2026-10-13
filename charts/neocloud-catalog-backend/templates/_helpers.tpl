@@ -1,3 +1,4 @@
+{{/* SPDX-License-Identifier: MIT */}}
 {{- define "ncb.fullname" -}}
 {{- default .Chart.Name .Values.fullnameOverride | trunc 63 | trimSuffix "-" -}}
 {{- end -}}

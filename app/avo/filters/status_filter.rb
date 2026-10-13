@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 class Avo::Filters::StatusFilter < Avo::Filters::SelectFilter
   self.name = "Status"
 

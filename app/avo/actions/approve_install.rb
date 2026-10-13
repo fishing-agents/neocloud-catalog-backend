@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 class Avo::Actions::ApproveInstall < Avo::BaseAction
   self.name = "Approve install"
 

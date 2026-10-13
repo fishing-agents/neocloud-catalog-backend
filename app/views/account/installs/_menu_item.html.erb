@@ -1,3 +1,4 @@
+<%# SPDX-License-Identifier: MIT %>
 <% if can? :read, Install.new(team: current_team) %>
   <%= render 'account/shared/menu/item', {
     url: main_app.polymorphic_path([:account, current_team, :installs]),

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Build and push the image from the repository's Dockerfile:
 #   docker build --build-arg BULLET_TRAIN_VERSION=1.45.1 -t <repo>:<tag> .
 image:

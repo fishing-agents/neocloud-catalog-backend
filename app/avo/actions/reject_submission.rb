@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 class Avo::Actions::RejectSubmission < Avo::BaseAction
   self.name = "Reject batch"
   self.message = "The install loses trust and its next batches are reviewed again."

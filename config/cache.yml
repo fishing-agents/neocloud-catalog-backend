@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 default: &default
   store_options:
     # Cap age of oldest cache entry to fulfill retention policies

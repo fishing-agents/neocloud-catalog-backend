@@ -1,3 +1,4 @@
+<%# SPDX-License-Identifier: MIT %>
 <% cancel_path ||= install.persisted? ? [:account, install] : [:account, @team, :installs] %>
 
 <%= form_with model: install, url: (install.persisted? ? [:account, install] : [:account, @team, :installs]), class: 'form' do |form| %>

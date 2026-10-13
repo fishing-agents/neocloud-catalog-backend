@@ -1,3 +1,4 @@
+<%# SPDX-License-Identifier: MIT %>
 <%= render 'account/shared/box' do |box| %>
   <% box.title t('installs.submissions.header') %>
   <% box.description { t("installs.submissions.description#{'_empty' if submissions.empty?}", data_use: data_use_path).html_safe } %>

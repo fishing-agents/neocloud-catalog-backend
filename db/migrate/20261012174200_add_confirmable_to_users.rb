@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Contributors must confirm their email before they can sign in, own installs or,
 # when listed in DEVELOPER_EMAILS, moderate.
 class AddConfirmableToUsers < ActiveRecord::Migration[8.1]

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 apiVersion: v2
 name: neocloud-catalog-backend
 description: Opt-in run-record collection, moderation and the published observed-performance dataset for neocloud-catalog

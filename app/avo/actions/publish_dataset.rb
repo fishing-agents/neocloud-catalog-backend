@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 class Avo::Actions::PublishDataset < Avo::BaseAction
   self.name = "Publish dataset now"
   self.standalone = true

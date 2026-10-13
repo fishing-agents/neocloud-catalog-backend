@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 json.extract! install,
   :id,
   :team_id,

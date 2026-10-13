@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 default: &default
   publish_dataset:
     class: PublishDatasetJob

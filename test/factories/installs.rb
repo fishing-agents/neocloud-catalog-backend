@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 FactoryBot.define do
   factory :install do
     association :team

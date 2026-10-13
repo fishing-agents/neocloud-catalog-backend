@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 class Install < ApplicationRecord
   # 🚅 add concerns above.
 

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 require "controllers/api/v1/test"
 
 class Api::V1::InstallsControllerTest < Api::Test

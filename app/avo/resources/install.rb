@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 class Avo::Resources::Install < Avo::BaseResource
   self.includes = [:team]
 

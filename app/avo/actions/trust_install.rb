@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 class Avo::Actions::TrustInstall < Avo::BaseAction
   self.name = "Trust install"
   self.message = "Its unflagged batches will be approved without review. Continue?"

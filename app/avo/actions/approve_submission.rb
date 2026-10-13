@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 class Avo::Actions::ApproveSubmission < Avo::BaseAction
   self.name = "Approve batch"
 

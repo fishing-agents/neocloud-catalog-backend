@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 class CreateRunRecords < ActiveRecord::Migration[8.1]
   def change
     create_table :run_records do |t|

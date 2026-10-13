@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Raw run records are kept only as long as the publication window needs them.
 class PurgeExpiredRecordsJob < ApplicationJob
   queue_as :default

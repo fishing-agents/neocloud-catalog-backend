@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 class CreateSubmissions < ActiveRecord::Migration[8.1]
   def change
     create_table :submissions do |t|

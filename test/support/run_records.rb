@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Builds valid run-record/v1 documents and installs in a given review state.
 module RunRecords
   def run_record(reporter, overrides = {})

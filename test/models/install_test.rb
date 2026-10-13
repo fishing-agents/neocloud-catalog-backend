@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 require "test_helper"
 
 class InstallTest < ActiveSupport::TestCase

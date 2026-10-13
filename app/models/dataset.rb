@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 class Dataset < ApplicationRecord
   SCHEMA = "observed-performance/v1"
   LICENCE = "CC-BY-4.0"
