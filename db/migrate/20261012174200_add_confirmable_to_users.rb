@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Reza Jelveh
 # SPDX-License-Identifier: MIT
 # Contributors must confirm their email before they can sign in, own installs or,
 # when listed in DEVELOPER_EMAILS, moderate.

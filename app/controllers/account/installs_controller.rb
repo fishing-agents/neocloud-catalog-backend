@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Reza Jelveh
 # SPDX-License-Identifier: MIT
 class Account::InstallsController < Account::ApplicationController
   account_load_and_authorize_resource :install, through: :team, through_association: :installs, member_actions: [:reset_token]

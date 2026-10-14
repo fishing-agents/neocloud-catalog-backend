@@ -1,3 +1,4 @@
+{{/* SPDX-FileCopyrightText: 2026 Reza Jelveh */}}
 {{/* SPDX-License-Identifier: MIT */}}
 {{- define "ncb.fullname" -}}
 {{- default .Chart.Name .Values.fullnameOverride | trunc 63 | trimSuffix "-" -}}

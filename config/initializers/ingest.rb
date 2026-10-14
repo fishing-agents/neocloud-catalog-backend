@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Reza Jelveh
 # SPDX-License-Identifier: MIT
 # Server-side pacing for reporters (10-08 spec, section 8): the service can slow,
 # sample or pause the whole fleet without a reporter release.

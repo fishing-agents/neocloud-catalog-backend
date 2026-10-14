@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Reza Jelveh
 # SPDX-License-Identifier: MIT
 class Avo::Actions::RejectSubmission < Avo::BaseAction
   self.name = "Reject batch"

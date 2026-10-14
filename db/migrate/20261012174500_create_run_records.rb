@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Reza Jelveh
 # SPDX-License-Identifier: MIT
 class CreateRunRecords < ActiveRecord::Migration[8.1]
   def change

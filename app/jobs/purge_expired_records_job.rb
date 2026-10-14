@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Reza Jelveh
 # SPDX-License-Identifier: MIT
 # Raw run records are kept only as long as the publication window needs them.
 class PurgeExpiredRecordsJob < ApplicationJob

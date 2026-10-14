@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Reza Jelveh
 # SPDX-License-Identifier: MIT
 class Avo::Actions::TrustInstall < Avo::BaseAction
   self.name = "Trust install"

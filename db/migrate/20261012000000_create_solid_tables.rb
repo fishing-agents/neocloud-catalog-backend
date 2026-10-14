@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Reza Jelveh
 # SPDX-License-Identifier: MIT
 # Solid Queue, Solid Cache and Solid Cable share the primary database: one Postgres,
 # no Redis. Tables copied from the gems' generated schemas.

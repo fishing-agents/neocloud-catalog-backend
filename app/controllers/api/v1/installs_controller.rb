@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Reza Jelveh
 # SPDX-License-Identifier: MIT
 # Api::V1::ApplicationController is in the starter repository and isn't
 # needed for this package's unit tests, but our CI tests will try to load this

@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Reza Jelveh
 # SPDX-License-Identifier: MIT
 class Avo::Resources::Submission < Avo::BaseResource
   self.includes = [:install, :reviewed_by]

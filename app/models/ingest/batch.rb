@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Reza Jelveh
 # SPDX-License-Identifier: MIT
 module Ingest
   # Validates and stores one reporter batch atomically: any invalid record rejects the

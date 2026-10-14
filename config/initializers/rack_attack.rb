@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Reza Jelveh
 # SPDX-License-Identifier: MIT
 # Matches every spelling Rails routes to the ingest endpoint (format suffix, trailing slash).
 INGEST_PATH = "/ingest/"
